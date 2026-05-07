@@ -11,7 +11,7 @@
 script_name=${0##*/}
 script_name=${script_name%.*}
 function notice {
-    log -t "$scriptname" -p i "$*"
+    log -t "$script_name" -p i "$*"
 }
 
 persist_fps_id=/mnt/vendor/persist/fps/vendor_id
@@ -96,7 +96,7 @@ fi
 
 DEVICE=$(getprop $prop_device)
 if [ $fps == $fps_vendor2 ]; then
-    if [ $DEVICE == $DEVICE_NIO ]; then
+    if [ "$DEVICE" = "$DEVICE_NIO" ]; then
         if [ $fps == $FPS_VENDOR_FPC ]; then
             rmmod fpc1020_mmi
             insmod /vendor/lib/modules/ets_fps_mmi.ko

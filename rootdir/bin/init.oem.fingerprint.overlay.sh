@@ -15,7 +15,7 @@
 script_name=${0##*/}
 script_name=${script_name%.*}
 function notice {
-    log -t "$scriptname" -p i "$*"
+    log -t "$script_name" -p i "$*"
 }
 
 persist_fps_id=/mnt/vendor/persist/fps/vendor_id
@@ -56,8 +56,8 @@ function ident_fps {
         fi
     done
 
-    DEVICE=$(getprop $prop_device)
-    if [ $DEVICE == $DEVICE_NIO ]; then
+    DEVICE=$(getprop $PROP_DEVICE)
+    if [ "$DEVICE" = "$DEVICE_NIO" ]; then
         notice "- install Egis driver"
         insmod /vendor/lib/modules/ets_fps_mmi.ko
         echo $FPS_VENDOR_EGIS > $persist_fps_id
@@ -93,7 +93,7 @@ if [ $fps_vendor == $FPS_VENDOR_FPC ]; then
 fi
 
 if [ $fps_vendor == $FPS_VENDOR_GOODIX ]; then
-    log "- install Goodix driver"
+    notice "- install Goodix driver"
     insmod /vendor/lib/modules/goodix_fod_mmi.ko
     return $?
 fi
